@@ -1,0 +1,1820 @@
+
+/* =================================
+   VELORA — LUXURY FASHION WEBSITE
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --black: #090909;
+    --dark: #111111;
+    --cream: #eee9df;
+    --gold: #c8ae88;
+    --gray: #99958e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 28px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    animation: headerReveal 1s ease forwards;
+}
+
+.logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.logo .letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(-35px) rotateX(70deg);
+    animation: logoEntrance 0.8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.logo .letter:nth-child(1) { animation-delay: 0.2s; }
+.logo .letter:nth-child(2) { animation-delay: 0.35s; }
+.logo .letter:nth-child(3) { animation-delay: 0.5s; }
+.logo .letter:nth-child(4) { animation-delay: 0.65s; }
+.logo .letter:nth-child(5) { animation-delay: 0.8s; }
+.logo .letter:nth-child(6) { animation-delay: 0.95s; }
+
+.logo .logo-o {
+    color: var(--gold);
+    position: relative;
+}
+
+.logo .logo-o::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 75%;
+    background: var(--black);
+    top: 12%;
+    left: 50%;
+    transform: rotate(35deg);
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    animation: logoLine 1s ease 1.3s forwards;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navbar a,
+.header-icons > a {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #d5d0c8;
+    transition: color .3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active,
+.header-icons > a:hover {
+    color: var(--gold);
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    height: 100vh;
+    min-height: 650px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: imageReveal 2s ease forwards;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.88) 0%,
+        rgba(0,0,0,.55) 45%,
+        rgba(0,0,0,.12) 100%
+    );
+}
+
+.hero-content {
+    max-width: 620px;
+    animation: textReveal 1.2s ease .4s both;
+}
+
+.eyebrow,
+.section-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.eyebrow span {
+    width: 35px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 8vw, 112px);
+    font-weight: 400;
+    line-height: .98;
+    letter-spacing: -4px;
+}
+
+.hero-title span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-description {
+    color: #d0cbc3;
+    font-size: 14px;
+    line-height: 2;
+    max-width: 360px;
+    margin: 30px 0;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+    padding: 17px 24px;
+    border: 1px solid var(--gold);
+    color: var(--cream);
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .4s ease;
+}
+
+.hero-button span {
+    color: var(--gold);
+    font-size: 17px;
+}
+
+.hero-button:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.hero-button:hover span {
+    color: var(--black);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    justify-content: space-between;
+    color: #c2bcb3;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.scroll-indicator {
+    position: absolute;
+    right: 7%;
+    bottom: 35%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    writing-mode: vertical-rl;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #c2bcb3;
+}
+
+.scroll-indicator span {
+    width: 1px;
+    height: 45px;
+    background: var(--gold);
+    animation: scrollMove 1.5s infinite;
+}
+
+/* =================================
+   BRAND INTRODUCTION
+================================= */
+
+.collections {
+    padding: 130px 20px;
+    text-align: center;
+    background: var(--cream);
+    color: var(--black);
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.collections.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.collections .section-label {
+    color: #927957;
+}
+
+.collections h2,
+.section-heading h2,
+.campaign-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 70px);
+    font-weight: 400;
+    margin: 25px 0;
+}
+
+.collections h2 span,
+.section-heading h2 span,
+.campaign-heading h2 span {
+    color: #a58a66;
+    font-style: italic;
+}
+
+.section-description {
+    max-width: 450px;
+    margin: 0 auto 30px;
+    line-height: 2;
+    color: #68645d;
+    font-size: 14px;
+}
+
+.text-link {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gold);
+    transition: .3s ease;
+}
+
+.text-link:hover {
+    color: var(--gold);
+}
+
+/* =================================
+   MEN AND WOMEN COLLECTIONS
+================================= */
+
+.fashion-section,
+.arrivals-section {
+    padding: 110px 7%;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.section-heading > p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 2;
+    max-width: 220px;
+}
+
+.fashion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.fashion-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--dark);
+}
+
+.fashion-card img {
+    height: 480px;
+    transition: transform .8s ease;
+}
+
+.fashion-card:hover img {
+    .fashion-card img {
+    transition: transform 1.2s cubic-bezier(.2, .7, .2, 1),
+                filter 1.2s ease;
+}
+
+.fashion-card:hover img {
+    transform: scale(1.07);
+    filter: brightness(0.85);
+}
+}
+
+.card-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(transparent, rgba(0,0,0,.85));
+}
+
+.card-caption h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.card-caption a {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.women-section {
+    background: #141414;
+}
+
+/* =================================
+   NEW ARRIVALS
+================================= */
+
+.arrivals-section {
+    background: var(--cream);
+    color: var(--black);
+}
+
+.arrivals-section .section-label {
+    color: #927957;
+}
+
+.arrivals-section .section-heading > p {
+    color: #777168;
+}
+
+.arrival-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.arrival-card {
+    overflow: hidden;
+}
+
+.arrival-card img {
+    height: 350px;
+    transition: transform .7s ease;
+}
+
+.arrival-card:hover img {
+    transform: scale(1.06);
+}
+
+.arrival-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 18px;
+    margin-top: 17px;
+}
+
+/* =================================
+   BRAND STORY
+================================= */
+
+.story-section {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    padding: 100px 12%;
+    background:
+        linear-gradient(90deg, #090909 15%, rgba(9,9,9,.85) 65%, rgba(9,9,9,.4)),
+        #151515;
+}
+
+.story-content {
+    max-width: 650px;
+}
+
+.story-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.story-content h2 span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.story-content > p:not(.section-label) {
+    color: #aaa49a;
+    font-size: 14px;
+    line-height: 2;
+    max-width: 480px;
+    margin-bottom: 30px;
+}
+
+/* =================================
+   CAMPAIGN
+================================= */
+
+.campaign-section {
+    padding: 110px 7%;
+    background: #101010;
+}
+
+.campaign-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.campaign-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.campaign-image {
+    overflow: hidden;
+}
+
+.campaign-image img {
+    height: 550px;
+    transition: transform .8s ease;
+}
+
+.campaign-image:hover img {
+    transform: scale(1.04);
+}
+
+.campaign-two {
+    margin-top: 90px;
+}
+
+.campaign-caption {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* =================================
+   BRAND STATEMENT
+================================= */
+
+.statement-section {
+    padding: 120px 20px;
+    text-align: center;
+    background: var(--gold);
+    color: var(--black);
+}
+
+.statement-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 90px);
+    font-weight: 400;
+    margin: 25px 0;
+}
+
+.statement-section h2 span {
+    display: block;
+    font-style: italic;
+}
+
+.statement-section p {
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* =================================
+   NEWSLETTER
+================================= */
+
+.newsletter-section {
+    text-align: center;
+    padding: 110px 20px;
+    background: #151515;
+}
+
+.newsletter-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 400;
+    margin: 25px 0;
+}
+
+.newsletter-section h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.newsletter-section > p:not(.section-label) {
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    padding: 75px 7% 25px;
+    background: #080808;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 65px;
+}
+
+.footer-brand p {
+    color: var(--gray);
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-links h3 {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #aaa49a;
+    font-size: 12px;
+    transition: color .3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    padding-top: 25px;
+    border-top: 1px solid #292929;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #777168;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes logoEntrance {
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+@keyframes logoLine {
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes headerReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes imageReveal {
+    from {
+        opacity: .4;
+        transform: scale(1.12);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scrollMove {
+    0%, 100% {
+        transform: scaleY(.5);
+        transform-origin: top;
+    }
+    50% {
+        transform: scaleY(1);
+        transform-origin: top;
+    }
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+
+    .header {
+        padding: 25px 5%;
+    }
+
+    .navbar {
+        gap: 18px;
+    }
+
+    .navbar a {
+        font-size: 9px;
+    }
+
+    .fashion-card img {
+        height: 380px;
+    }
+
+    .arrival-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+
+    .header {
+        padding: 22px 6%;
+    }
+
+    .logo {
+        font-size: 25px;
+        gap: 3px;
+    }
+
+    .navbar {
+        gap: 10px;
+    }
+
+    .navbar a {
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    .header-icons > a {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .hero {
+        min-height: 650px;
+        padding: 0 7%;
+    }
+
+    .hero-title {
+        font-size: clamp(55px, 13vw, 75px);
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    .hero-bottom {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .collections {
+        padding: 90px 20px;
+    }
+
+    .fashion-section,
+    .arrivals-section,
+    .campaign-section {
+        padding: 80px 6%;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading > p {
+        margin-top: 15px;
+    }
+
+    .fashion-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fashion-card img {
+        height: 450px;
+    }
+
+    .arrival-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .arrival-card img {
+        height: 250px;
+    }
+
+    .arrival-card h3 {
+        font-size: 15px;
+    }
+
+    .story-section {
+        padding: 85px 7%;
+    }
+
+    .campaign-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campaign-image img {
+        height: 400px;
+    }
+
+    .campaign-two {
+        margin-top: 0;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        line-height: 2;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .navbar {
+        gap: 7px;
+    }
+
+    .navbar a {
+        font-size: 7px;
+    }
+
+    .arrival-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =================================
+   VELORA — EDITORIAL CARD MOTION
+================================= */
+
+.fashion-card {
+    opacity: 0;
+    animation: none;
+}
+
+.fashion-card:nth-child(1) {
+    animation: enterFromLeft 1.2s ease forwards;
+    animation-delay: .2s;
+}
+
+.fashion-card:nth-child(2) {
+    animation: riseFromBottom 1.2s ease forwards;
+    animation-delay: .45s;
+}
+
+.fashion-card:nth-child(3) {
+    animation: enterFromRight 1.2s ease forwards;
+    animation-delay: .7s;
+}
+
+@keyframes enterFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-90px) rotate(-3deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+@keyframes riseFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(90px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes enterFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(90px) rotate(3deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+/* DIFFERENT HOVER MOVEMENTS */
+
+.fashion-card:nth-child(1):hover {
+    transform: translateY(-12px);
+}
+
+.fashion-card:nth-child(2):hover {
+    transform: translateY(-18px);
+}
+
+.fashion-card:nth-child(3):hover {
+    transform: translateY(-12px);
+}
+
+.fashion-card {
+    transition: transform .5s ease;
+}
+
+/* =================================
+   VELORA — AUTOMATIC IMAGE MOTION
+================================= */
+
+/* MEN'S COLLECTION */
+
+/* Image 1 — Slow zoom in and out */
+#men .fashion-card:nth-child(1) img {
+    animation: menZoom 9s ease-in-out infinite alternate;
+}
+
+/* Image 2 — Zoom out and return */
+#men .fashion-card:nth-child(2) img {
+    animation: menPullBack 10s ease-in-out infinite alternate;
+}
+
+/* Image 3 — Zoom with sideways movement */
+#men .fashion-card:nth-child(3) img {
+    animation: menSideMove 11s ease-in-out infinite alternate;
+}
+
+
+/* WOMEN'S COLLECTION */
+
+/* Image 1 — Gentle zoom out */
+#women .fashion-card:nth-child(1) img {
+    animation: womenZoomOut 10s ease-in-out infinite alternate;
+}
+
+/* Image 2 — Zoom with slight rotation */
+#women .fashion-card:nth-child(2) img {
+    animation: womenRotate 9s ease-in-out infinite alternate;
+}
+
+/* Image 3 — Vertical movement with zoom */
+#women .fashion-card:nth-child(3) img {
+    animation: womenVertical 11s ease-in-out infinite alternate;
+}
+
+
+/* ANIMATION KEYFRAMES */
+
+@keyframes menZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.16); }
+}
+
+@keyframes menPullBack {
+    from { transform: scale(1.18); }
+    to { transform: scale(1); }
+}
+
+@keyframes menSideMove {
+    from { transform: scale(1) translateX(0); }
+    to { transform: scale(1.15) translateX(-12px); }
+}
+
+@keyframes womenZoomOut {
+    from { transform: scale(1.18); }
+    to { transform: scale(1); }
+}
+
+@keyframes womenRotate {
+    from { transform: scale(1) rotate(0); }
+    to { transform: scale(1.13) rotate(2deg); }
+}
+
+@keyframes womenVertical {
+    from { transform: scale(1) translateY(0); }
+    to { transform: scale(1.14) translateY(-12px); }
+}
+
+/* PAUSE AUTOMATIC MOTION ON HOVER */
+
+.fashion-card:hover img {
+    animation-play-state: paused;
+}
+
+/* =================================
+   VELORA — SCROLL REVEAL EFFECTS
+================================= */
+
+/* New Arrivals */
+.arrivals-section {
+    opacity: 0;
+    transform: translateY(70px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.arrivals-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.arrival-card {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.arrivals-section.show .arrival-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.arrivals-section.show .arrival-card:nth-child(1) {
+    transition-delay: .15s;
+}
+
+.arrivals-section.show .arrival-card:nth-child(2) {
+    transition-delay: .3s;
+}
+
+.arrivals-section.show .arrival-card:nth-child(3) {
+    transition-delay: .45s;
+}
+
+.arrivals-section.show .arrival-card:nth-child(4) {
+    transition-delay: .6s;
+}
+
+
+/* Brand Story */
+.story-section {
+    opacity: 0;
+    transform: translateX(-70px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.story-section.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* Campaign */
+.campaign-section {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.campaign-section.show {
+    opacity: 1;
+}
+
+.campaign-one {
+    transform: translateX(-70px);
+    transition: transform 1.2s ease;
+}
+
+.campaign-two {
+    transform: translateX(70px);
+    transition: transform 1.2s ease;
+}
+
+.campaign-section.show .campaign-image {
+    transform: translateX(0);
+}
+
+
+/* Brand Statement */
+.statement-section {
+    opacity: 0;
+    transform: scale(.9);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.statement-section.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* Newsletter */
+.newsletter-section {
+    opacity: 0;
+    transform: translateY(55px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.newsletter-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Footer */
+.footer {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.footer.show {
+    opacity: 1;
+}
+
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .arrivals-section,
+    .arrival-card,
+    .story-section,
+    .campaign-section,
+    .campaign-one,
+    .campaign-two,
+    .statement-section,
+    .newsletter-section,
+    .footer {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =================================
+   VELORA — MOBILE MENU
+================================= */
+
+@media (max-width: 650px) {
+
+    .header {
+        position: absolute;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 7px;
+        width: 35px;
+        height: 35px;
+        cursor: pointer;
+        position: relative;
+        z-index: 110;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 27px;
+        height: 1px;
+        background: var(--cream);
+        transition: .4s ease;
+    }
+
+    .menu-toggle.active span:first-child {
+        transform: translateY(4px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:last-child {
+        transform: translateY(-4px) rotate(-45deg);
+    }
+
+    .navbar {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        min-height: 100vh;
+        background: rgba(9, 9, 9, .98);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 35px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-20px);
+        transition: .4s ease;
+    }
+
+    .navbar.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .navbar a {
+        font-family: 'Playfair Display', serif;
+        font-size: 25px;
+        letter-spacing: 1px;
+    }
+
+}
+
+/* =================================
+   VELORA — INTERACTIVE IMAGE EFFECTS
+================================= */
+
+/* NEW ARRIVALS */
+
+.arrival-card {
+    overflow: hidden;
+}
+
+.arrival-card img {
+    transition: transform 1s cubic-bezier(.2,.7,.2,1),
+                filter 1s ease;
+}
+
+.arrival-card:nth-child(1):hover img {
+    transform: scale(1.12);
+    filter: brightness(.85);
+}
+
+.arrival-card:nth-child(2):hover img {
+    transform: scale(1.16) translateY(-8px);
+    filter: brightness(.9);
+}
+
+.arrival-card:nth-child(3):hover img {
+    transform: scale(1.1) translateX(8px);
+    filter: brightness(.85);
+}
+
+.arrival-card:nth-child(4):hover img {
+    transform: scale(1.15);
+    filter: brightness(.9);
+}
+
+
+/* CAMPAIGN IMAGES */
+
+.campaign-image {
+    overflow: hidden;
+}
+
+.campaign-image img {
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1),
+                filter 1.2s ease;
+}
+
+.campaign-one:hover img {
+    transform: scale(1.1) translateX(-12px);
+    filter: brightness(.85);
+}
+
+.campaign-two:hover img {
+    transform: scale(1.13) translateY(-12px);
+    filter: brightness(.9);
+}
+
+
+/* CARD CAPTIONS */
+
+.card-caption a {
+    transition: letter-spacing .4s ease,
+                color .4s ease;
+}
+
+.card-caption a:hover {
+    letter-spacing: 3px;
+    color: #fff;
+}
+
+/* =================================
+   VELORA — LUXURY PRELOADER
+================================= */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #090909;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+.preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.05);
+    filter: blur(8px);
+    transition:
+        opacity 1s ease,
+        visibility 1s ease,
+        transform 1s ease,
+        filter 1s ease;
+}
+
+.loader-content {
+    text-align: center;
+    width: 260px;
+}
+
+.loader-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    letter-spacing: 12px;
+    color: #eee9df;
+    animation: loaderReveal 1.5s ease forwards;
+}
+
+.loader-logo span {
+    color: #c8ae88;
+}
+
+.loader-content p {
+    font-size: 8px;
+    letter-spacing: 4px;
+    color: #a9a094;
+    margin-top: 15px;
+    opacity: 0;
+    animation: loaderText 1s ease .5s forwards;
+}
+
+.loader-line {
+    width: 100%;
+    height: 1px;
+    background: #333;
+    margin-top: 35px;
+    overflow: hidden;
+}
+
+.loader-line span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #c8ae88;
+    animation: loaderProgress 2s ease forwards;
+}
+
+@keyframes loaderReveal {
+    from {
+        opacity: 0;
+        letter-spacing: 20px;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        letter-spacing: 12px;
+        transform: translateY(0);
+    }
+}
+
+@keyframes loaderText {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes loaderProgress {
+    to {
+        width: 100%;
+    }
+}
+@media screen and (max-width: 650px) {
+
+    #men .fashion-grid,
+    #women .fashion-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 30px !important;
+    }
+
+    #men .fashion-card,
+    #women .fashion-card {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #men .fashion-card img,
+    #women .fashion-card img {
+        width: 100% !important;
+        height: 450px !important;
+        object-fit: cover;
+    }
+
+}
+/* VELORA LOGO REPLAY */
+.logo-replay .letter {
+    animation: veloraLetterReveal 0.8s ease both;
+}
+
+.logo-replay .letter:nth-child(1) { animation-delay: 0.1s; }
+.logo-replay .letter:nth-child(2) { animation-delay: 0.2s; }
+.logo-replay .letter:nth-child(3) { animation-delay: 0.3s; }
+.logo-replay .letter:nth-child(4) { animation-delay: 0.4s; }
+.logo-replay .letter:nth-child(5) { animation-delay: 0.5s; }
+.logo-replay .letter:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes veloraLetterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.logo-replay .logo-o {
+    animation: veloraGoldO 1s ease both;
+    animation-delay: 0.4s;
+}
+
+@keyframes veloraGoldO {
+    from {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+}
+/* VELORA PREMIUM SECTION TRANSITIONS */
+
+.collections,
+.arrivals-section,
+.story-section,
+.campaign-section,
+.statement-section,
+.newsletter-section,
+.footer {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.collections.show,
+.arrivals-section.show,
+.story-section.show,
+.campaign-section.show,
+.statement-section.show,
+.newsletter-section.show,
+.footer.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger image entrances */
+.fashion-card,
+.arrival-card,
+.campaign-image {
+    transition: transform 0.8s ease, opacity 0.8s ease;
+}
+/* VELORA HERO ANIMATION RESTORE */
+
+.hero-image img {
+    animation: heroDrift 18s ease-in-out infinite alternate;
+}
+
+.hero-content {
+    animation: textReveal 1.2s ease 0.4s both !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-image img {
+        animation-iteration-count: 1;
+    }
+}
+@keyframes heroDrift {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+}
+/* VELORA STAGED HERO TEXT ANIMATION */
+
+.hero-content .eyebrow {
+    animation: heroFade 1s ease 0.3s both;
+}
+
+.hero-content .hero-title {
+    animation: heroRise 1.2s ease 0.6s both;
+}
+
+.hero-content .hero-description {
+    animation: heroRise 1s ease 1s both;
+}
+
+.hero-content .hero-button {
+    animation: heroRise 1s ease 1.4s both;
+}
+
+@keyframes heroFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes heroRise {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* VELORA HERO REPLAY */
+
+.hero-replay .hero-image img {
+    animation: heroDrift 18s ease-in-out infinite alternate,
+               imageReveal 2s ease forwards;
+}
+
+.hero-replay .hero-content .eyebrow {
+    animation: heroFade 1s ease 0.3s both;
+}
+
+.hero-replay .hero-content .hero-title {
+    animation: heroRise 1.2s ease 0.6s both;
+}
+
+.hero-replay .hero-content .hero-description {
+    animation: heroRise 1s ease 1s both;
+}
+
+.hero-replay .hero-content .hero-button {
+    animation: heroRise 1s ease 1.4s both;
+}
+/* VELORA GOLD GLOW NAVIGATION */
+
+.navbar a {
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.navbar a:hover {
+    color: #c8ae88;
+    text-shadow:
+        0 0 5px rgba(200, 174, 136, 0.5),
+        0 0 15px rgba(200, 174, 136, 0.3),
+        0 0 25px rgba(200, 174, 136, 0.15);
+}
+html {
+    scroll-behavior: smooth;
+}
+/* VELORA PREMIUM PRELOADER ANIMATION */
+
+.loader-logo span {
+    display: inline-block;
+    opacity: 0;
+    animation: loaderLetter 0.7s ease forwards;
+}
+
+.loader-logo span:nth-child(1) { animation-delay: 0.1s; }
+.loader-logo span:nth-child(2) { animation-delay: 0.2s; }
+.loader-logo span:nth-child(3) { animation-delay: 0.3s; }
+.loader-logo span:nth-child(4) { animation-delay: 0.4s; }
+.loader-logo span:nth-child(5) { animation-delay: 0.5s; }
+.loader-logo span:nth-child(6) { animation-delay: 0.6s; }
+
+.loader-logo .loader-dot {
+    color: #c8ae88;
+    animation-delay: 0.7s;
+}
+
+@keyframes loaderLetter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.loader-content p {
+    animation: loaderTagline 1s ease 0.8s both;
+}
+
+@keyframes loaderTagline {
+    from { opacity: 0; letter-spacing: 5px; }
+    to { opacity: 1; letter-spacing: 2px; }
+}
+
+.loader-line span {
+    animation: loaderProgress 2s ease-in-out infinite;
+}
+
+@keyframes loaderProgress {
+    from { transform: scaleX(0); transform-origin: left; }
+    to { transform: scaleX(1); transform-origin: left; }
+}.loader-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    width: max-content;
+    margin: 0 auto;
+}
+
+.loader-logo span {
+    white-space: nowrap;
+}
+/* VELORA HEADER LOGO GOLD SHIMMER */
+
+.logo .letter {
+    transition: color 0.5s ease, text-shadow 0.5s ease;
+}
+
+.logo:hover .letter {
+    color: #c8ae88;
+    text-shadow: 0 0 12px rgba(200, 174, 136, 0.5);
+}
+
+.logo:hover .logo-o {
+    transform: rotate(180deg);
+}
+/* VELORA STORY TEXT ANIMATION */
+
+.story-content {
+    animation: storyReveal 1.2s ease both;
+}
+
+@keyframes storyReveal {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
+    }
+}
+/* VELORA CAMPAIGN IMAGE ANIMATIONS */
+
+.campaign-image:first-child {
+    transform: translateX(-50px);
+    opacity: 0;
+    transition: transform 1s ease, opacity 1s ease;
+}
+
+.campaign-image:last-child {
+    transform: translateX(50px);
+    opacity: 0;
+    transition: transform 1s ease, opacity 1s ease;
+}
+
+.campaign-section.show .campaign-image {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.campaign-section.show .campaign-image:last-child {
+    transition-delay: 0.25s;
+}
+/* VELORA CHAMPAGNE GOLD DIVIDER */
+
+.velora-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    width: 100%;
+    padding: 55px 10%;
+}
+
+.velora-divider span {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #c8ae88
+    );
+    transform: scaleX(0);
+    transition: transform 1.5s ease;
+}
+
+.velora-divider span:last-child {
+    background: linear-gradient(
+        90deg,
+        #c8ae88,
+        transparent
+    );
+}
+
+.velora-divider div {
+    color: #c8ae88;
+    font-size: 18px;
+    letter-spacing: 5px;
+    animation: dividerGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes dividerGlow {
+    from {
+        text-shadow: 0 0 3px rgba(200,174,136,.2);
+    }
+    to {
+        text-shadow: 0 0 15px rgba(200,174,136,.7);
+    }
+}
+
+.velora-divider span {
+    transform: scaleX(1);
+}
+/* VELORA GOLD BUTTON SWEEP */
+
+.newsletter-section .hero-button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.4s ease, border-color 0.4s ease;
+}
+
+.newsletter-section .hero-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #c8ae88;
+    transform: translateX(-105%);
+    transition: transform 0.5s ease;
+    z-index: -1;
+}
+
+.newsletter-section .hero-button:hover::before {
+    transform: translateX(0);
+}
+
+.newsletter-section .hero-button:hover {
+    color: #090909;
+    border-color: #c8ae88;
+}
